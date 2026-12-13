@@ -1,42 +1,69 @@
-# 🌿 Mariam's Garden (حديقة مريم)
+# 🌿 Mariam's Garden | حديقة مريم
 
-A personal habit-tracking, Salawat, and gratitude application built with **Java Swing** and **custom-implemented Data Structures from scratch**. 
+A Java Swing desktop habit builder where every habit grows a plant in your garden. The app's interface is in Arabic.
 
-Instead of traditional checklists, every daily habit, act of kindness, or moment of gratitude nurtures a specific living plant chosen for its spiritual or psychological meaning—growing through stages (**Seed → Sprout → Blooming Glow**) to form a harmonious daily ecosystem.
+## The Problem
 
----
+I'm someone who loves building healthy habits, but honestly, consistency is hard for me and I don't stick to things easily. Lately I had also been feeling that all my days looked the same. I wasn't enjoying anything, and each day passed like the one before it, with no real difference or joy.
 
-## ✨ Core Features
-* **Intentional Botanical System:** Each habit grows a distinct custom-drawn plant (*Date Palm* for Quran revision, *Olive Tree* for daily prayers, *Blue Lotus* for Adhkar, *Rosemary* for learning new knowledge, *Crimson Rose* for positive actions, and *Sunflower* for daily gratitude).
-* **Friday Sanctuary (ركن الجمعة):** A dedicated section combining Surah Al-Kahf reflections and a Salawat counter with multiple supplication formulas.
-* **Emotional Check-In & History:** Log daily moods and browse past days' completed gardens.
-* **Full Persistence:** Automatically saves and loads all gardens, reflections, and progress locally via `garden_data.txt`.
+So I needed a system made specifically for Mariam, not just a number counter or a dry to-do list like the existing apps. I wanted something that reminds me of the things that truly make a difference in my day: going to the Kuttab (Quran school) every day to strengthen my memorization, keeping up my prayers and adhkar, learning something new that enlightens my mind, doing something positive with Mom or keeping in touch with relatives and getting out of my room, and most importantly, pausing to notice a particular blessing in my day and thanking God for it, so I can feel content and happy again.
 
----
+That's where the idea of "Mariam's Garden" came from. Instead of counting lifeless numbers, I plant and care for living plants. Every habit or dhikr grows a plant with a personal or religious meaning, so at the end of the day I see a whole garden that grew because of me, and I feel that I really accomplished something and filled my day well.
 
-## 🧠 Custom Data Structures Architecture (`GardenStructures.java`)
-All core data structures were implemented **from scratch** without relying on built-in Java collection libraries (`ArrayList`, `Stack`, `LinkedList`):
+## Habits and Their Plants
 
-| Data Structure | Implementation | Time Complexity | Purpose in Application |
-| :--- | :--- | :--- | :--- |
-| **2D Array** (`GardenPlot`) | `Plant` | **$O(1)$** access/update | Represents the 5×5 garden grid for instant planting and plant inspection. |
-| **Linked Stack** (`UndoStack`) | Custom `Node` (LIFO) | **$O(1)$** `push` / `pop` | Reverses the most recent planting or habit action cleanly. |
-| **Linked Queue** (`HabitQueue`) | Custom `Node` (FIFO) | **$O(1)$** `enqueue` / `dequeue` | Tracks remaining daily habits in sequential order. |
-| **Doubly Linked List** (`DayHistoryList`) | `DayNode` (`prev` & `next`) | **$O(1)$** navigation | Links daily records chronologically to browse previous and next days. |
-| **Binary Search Tree** (`PlantBST`) | Keyed `Node` | **$O(\log n)$** average | Maps completed habits to their shared growing plant for fast lookup. |
+| Habit | Plant |
+|---|---|
+| Kuttab and Quran memorization | Palm tree |
+| The five daily prayers | Olive tree |
+| Morning and evening adhkar | Blue lotus |
+| New knowledge | Rosemary |
+| Good deeds and kindness | Rose |
+| Surah Al-Kahf | Jasmine |
+| Gratitude | Sunflower |
+| Salawat on the Prophet ﷺ | A flower for every 7 |
 
----
+## Features
 
-## 🚀 How to Run
-1. Clone or download this repository and extract the files.
-2. Compile and run using **Java 17+**:
-   ```bash
-   javac -encoding UTF-8 *.java
-   java MariamGardenApp
-   ```
-   *(Tip: Run `java MariamGardenApp --demo` to preview sample multi-day gardens).*
+- A garden that grows with every habit. Click a plant to see its meaning.
+- Several notes a day for gratitude, new knowledge and good deeds, with edit and delete.
+- A Friday corner with a Surah Al-Kahf reflection and a salawat counter with six formulas.
+- Daily mood, plus a line about how you feel in your own words.
+- Undo, and navigation between days (past days are read only).
+- Everything is saved on your device. No internet or account needed.
 
----
+## Technical Overview
 
-## 👩‍💻 Author
-* **Mariam Elshamly**
+The core data structures are written from scratch in `GardenStructures.java`:
+
+| Structure | Used for | Complexity |
+|---|---|---|
+| 2D Array (`GardenPlot`) | The 5×5 garden | Access and removal O(1) |
+| Stack (`UndoStack`) | Undo | push / pop O(1) |
+| Queue (`HabitQueue`) | Remaining habits | enqueue / dequeue O(1) |
+| Doubly Linked List (`DayHistoryList`) | Moving between days | Previous / next O(1) |
+| Doubly Linked List (`NoteList`) | Daily notes | Add and remove O(1) |
+| Binary Search Tree (`PlantBST`) | The shared plant of each habit | O(log n) average, O(n) worst case |
+
+### Project Files
+
+- `MariamGardenApp.java`: user interface and garden drawing (Java2D).
+- `GardenStructures.java`: models and data structures.
+- `GardenFileManager.java`: saving and loading.
+
+Data is saved to `MariamGarden/garden_data.txt` inside your user folder.
+
+## How to Run
+
+You need **JDK 17** or newer.
+
+**IntelliJ IDEA:** open the project folder and run `MariamGardenApp`.
+
+**Terminal** (inside the project folder):
+
+```bash
+javac -encoding UTF-8 -d out *.java
+java -cp out MariamGardenApp
+```
+
+> **Note:** to try the app with three days of sample data, run it with `--demo` (in IntelliJ, add it to **Program arguments**). Demo mode doesn't read or change your real data.
