@@ -2,8 +2,6 @@
 
 A Java Swing desktop habit builder where every habit grows a plant in your garden. The app's interface is in Arabic.
 
-**Created by Mariam**
-
 ## The Problem
 
 I'm someone who loves building healthy habits, but honestly, consistency is hard for me and I don't stick to things easily. Lately I had also been feeling that all my days looked the same. I wasn't enjoying anything, and each day passed like the one before it, with no real difference or joy.
@@ -69,3 +67,7 @@ java -cp out MariamGardenApp
 ```
 
 > **Note:** to try the app with three days of sample data, run it with `--demo` (in IntelliJ, add it to **Program arguments**). Demo mode doesn't read or change your real data.
+
+---
+
+**Created by Mariam**
