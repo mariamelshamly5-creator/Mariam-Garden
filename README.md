@@ -67,7 +67,3 @@ java -cp out MariamGardenApp
 ```
 
 > **Note:** to try the app with three days of sample data, run it with `--demo` (in IntelliJ, add it to **Program arguments**). Demo mode doesn't read or change your real data.
-
----
-
-**Created by Mariam**
